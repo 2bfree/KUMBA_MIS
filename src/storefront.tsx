@@ -73,7 +73,7 @@ export default function Storefront(){
   if(count+q>30){setToast('한 번에 최대 30개까지 담을 수 있어요.');return false}
   const chosen=p.category==='커피 & 음료'?opt:'기본';
   setCart(prev=>{const found=prev.find(l=>l.id===p.id&&l.option===chosen);return found?prev.map(l=>l===found?{...l,quantity:l.quantity+q}:l):[...prev,{id:p.id,quantity:q,option:chosen}]});
-  setCheckout(false);setToast(p.name+'을(를) 담았어요.');return true;
+  setCheckout(false);setToast(p.name+' 메뉴를 담았어요.');return true;
  }
  function adjust(index:number,delta:number){if(delta>0&&count>=30){setToast('최대 30개까지 담을 수 있어요.');return}setCart(prev=>prev.map((l,i)=>i===index?{...l,quantity:l.quantity+delta}:l).filter(l=>l.quantity>0))}
  function openCart(){setCheckout(false);setError('');setOverlay('cart')}
@@ -123,7 +123,7 @@ export default function Storefront(){
    <section className="pickup-explainer section-wrap"><div><p className="eyebrow">ORDER AHEAD. PICK UP HAPPY.</p><h2>기다림은 줄이고,<br/><em>즐거움은 그대로.</em></h2></div><div className="pickup-steps"><div><MapPin strokeWidth={1.2}/><h3>가까운 매장을 고르세요</h3><p>당신의 동선에 맞는 매장과<br/>픽업 날짜·시간을 선택하세요.</p></div><div><ShoppingBag strokeWidth={1.2}/><h3>좋아하는 메뉴를 담으세요</h3><p>도넛부터 커피, 기프트 박스까지.<br/>원하는 메뉴를 편하게 주문하세요.</p></div><div><Package strokeWidth={1.2}/><h3>주문번호로 픽업하세요</h3><p>선택한 시간에 매장 픽업 존에서<br/>주문번호를 보여주시면 됩니다.</p></div></div></section>
    <section className="closing-banner"><Sun size={48} strokeWidth={1}/><p>Life is sweeter <em>with a little dough.</em></p><button className="button light" onClick={()=>browse()}>오늘의 달콤함 주문하기</button></section>
   </main>
-  <footer><div className="footer-top"><Brand footer/><p>작은 달콤함이 만드는 좋은 하루.<br/>Doughnuts. Coffee. Good days.</p><div><a href="#story">브랜드 스토리</a><a href="#stores">동네 매장</a><button onClick={loadOrders}>주문 내역</button></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} DOUGH DAYS. A concept bakery.</span><div>{['이용 안내','개인정보 안내','픽업 안내'].map(p=><button key={p} onClick={()=>{setPolicy(p);setOverlay('policy')}}>{p}</button>)}</div></div><p className="demo-note">DOUGH DAYS는 콘셉트 브랜드입니다. 메뉴·가격·영양정보·매장과 혜택은 시연용이며, 테스트 주문은 이 브라우저에만 저장되며 실제 결제나 매장 접수로 이어지지 않습니다.</p></footer>
+  <footer><div className="footer-top"><Brand footer/><p>작은 달콤함이 만드는 좋은 하루.<br/>Doughnuts. Coffee. Good days.</p><div><a href="#story">브랜드 스토리</a><a href="#stores">동네 매장</a><button onClick={loadOrders}>주문 내역</button></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} DOUGH DAYS. A concept bakery.</span><div>{['이용 안내','개인정보 안내','픽업 안내'].map(p=><button key={p} onClick={()=>{setPolicy(p);setOverlay('policy')}}>{p}</button>)}</div></div><p className="demo-note">DOUGH DAYS는 콘셉트 브랜드입니다. 메뉴·가격·영양정보·매장과 혜택은 시연용입니다. 테스트 주문은 이 브라우저에만 저장되며 실제 결제나 매장 접수로 이어지지 않습니다.</p></footer>
   <button className="floating-order" onClick={openCart}><ShoppingBag size={19}/><span>{count?count+'개 · '+won(total):'나의 픽업 주문'}</span></button>
   {toast&&<div className="toast" role="status"><CheckCircle2 size={19}/>{toast}</div>}
   {overlay&&<Modal onClose={close} drawer={overlay==='cart'||overlay==='orders'} title={{product:'메뉴 상세',cart:'픽업 주문',stores:'매장 선택',orders:'내 주문 내역',event:'이벤트 상세',about:'브랜드 스토리',info:'메뉴와 알레르기 안내',success:'테스트 주문 확인',policy}[overlay]}>
