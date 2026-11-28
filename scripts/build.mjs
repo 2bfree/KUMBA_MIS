@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
+await mkdir('docs/images',{recursive:true});
+await build({entryPoints:['src/main.tsx'],outfile:'docs/app.js',bundle:true,minify:true,format:'iife',platform:'browser',target:['es2022'],jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'}});
+await cp('public/images','docs/images',{recursive:true});
+await cp('public/favicon.svg','docs/favicon.svg');
+await cp('src/globals.css','docs/styles.css');
+await writeFile('docs/.nojekyll','');
+await writeFile('docs/index.html',await readFile('index.html','utf8'));
+console.log('Built DOUGH DAYS to docs/');
